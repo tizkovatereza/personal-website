@@ -33,7 +33,7 @@ Alpöge did use Claude, but Claude used Lean, a programming language that codifi
     </div>
     <div className="min-w-0">
       <p className="mb-2 font-semibold">In Lean</p>
-      <pre className="overflow-x-auto border border-[#d3d9de] p-3 text-xs"><code>{'example (x : Nat) (h : x = 2) : x + 3 = 5 := by\n  simp [h]'}</code></pre>
+      <pre className="overflow-x-auto border border-[#d3d9de] p-3 text-xs"><code><span className="text-[#245b99]">example</span> (x : Nat) (h : x = 2) : x + 3 = 5 := by<br /><span className="pl-[2ch]">simp [h]</span></code></pre>
     </div>
   </div>
   <figcaption className="mt-3 text-sm">Both sides say the same thing. Lean calls the assumption <code>h</code>. The proof uses it to replace x with 2, then simplifies 2 + 3 to 5.</figcaption>
