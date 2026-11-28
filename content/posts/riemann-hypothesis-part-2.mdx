@@ -7,31 +7,51 @@ tags: ["math", "Riemann hypothesis", "Lean", "AI", "Claude"]
 image: "/images/blog/riemann/golem.webp"
 ---
 
-[Part 1 · Explained Simply](/blog/riemann-hypothesis)
+In [Part 1](/blog/riemann-hypothesis) I have explained Riemann hypothesis for dummies. This part is all about one thing I got wrong in my previous article: Riemann hypothesis is Riemann theorem now, so let’s talk about how that happened.
 
-On November 20, 2026, Levent Alpöge announced a proof of the Riemann hypothesis. He’s a mathematician at Anthropic and a junior fellow in Harvard’s Society of Fellows. [Alpöge’s announcement](https://alpo.ge/remark.pdf) · [His website](https://alpo.ge/)
+I would not bet few years ago that one of the most famous mathematical open problems would be proven by a duo of human (Levent Alpöge) and AI (Claude). I say duo because I attribute huge parts to Alpöge. He brought very out-of-the-box approach and, simply saying, knew how to prompt, also being a mathematician and a Junior Fellow in Harvard’s Society of Fellows.
 
-I wanted to see what Alpöge and Claude had actually done. I give Alpöge credit for seeing where to look, and I’ll show why that mattered. And how much of the original proof, all 17 million lines of Lean code, can we even decipher?
+(See his [announcement](https://alpo.ge/remark.pdf) and [website](https://alpo.ge/).)
 
-**Update, November 26.** Andrew Sutherland’s end-to-end check of the original proof passed. It confirmed that the code proves the intended statements and uses only Lean’s standard assumptions, and three proof checkers accepted it. Luke Sernau and colleagues also released two shorter versions of the same proof in Lean, one about 76,000 lines and the other about 300,000, using the authors’ counts. Both passed Sutherland’s full suite of proof checks. **Status as of November 28:** the formal Lean proof has passed independent machine verification. Conventional peer review remains pending, and Clay still lists the problem as “Active.” [Sutherland’s verification log](https://math.mit.edu/~drew/grh/) · [The shorter versions](https://github.com/lsernau/grh-lean) · [Checks of both shorter editions](https://math.mit.edu/~drew/shortgrh/) · [Clay’s status page](https://www.claymath.org/millennium/riemann-hypothesis/)
+This article covers key thoughts and steps of the proof. I want it all, but the original proof (submitted November 20th 2026) has 17,000,000 lines of Lean code. I’m trying not to feel existential crisis as I write this, induced by the realization that math can proceed without humans fully understanding it. Trying to understand mysterious things (especially if they follow logical rules) is one of the most beautiful human experiences in my opinion. I never needed math for my job or something practical, but diving in it gave my brain nutritious food and helped it calm down. And it’s still part of who I am.
 
-## Let’s start with how Lean works
+Anyway, few days after Alpöge’s announcement, [Andrew Sutherland confirmed the proof](https://math.mit.edu/~drew/grh/), Luke Sernau with team released [shorter version](https://github.com/lsernau/grh-lean) (“only” 76,000 lines in Lean, yay!) and people generally accepted that Riemann hypothesis is so over.
 
-Alpöge did use Claude, but Claude used Lean, a programming language that can check mathematical proofs. I strongly believe the human and robot couldn't have pulled off this proof without being able to codify it in Lean. Computers work much more efficiently with code, and the scale of the new theory needed to be built for proving Riemann Hypothesis was tremendous.
+*The Lean proof passed independent machine checks. Conventional peer review remains pending, and [Clay still lists the problem as “Active”](https://www.claymath.org/millennium/riemann-hypothesis/).*
 
-You tell Lean exactly what you want to prove and give it the steps you think prove it. Lean’s built-in proof checker, called the **kernel**, checks that those steps are allowed (each step has to follow from an assumption, a definition, or a result you already know) and that they get you to the claim you started with. [How Lean validates proofs](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+Here is the proof, explained as simply as my skills allow.
 
-Say you want to prove that if x = 2, then x + 3 = 5. You can replace x with 2 because that’s what you assumed. Then you’re left with 2 + 3 = 5. The kernel checks that the substitution is justified and that the arithmetic gives you the result you set out to prove.
+## Prerequisite: How Lean works
 
-### What a proof is in math
+Alpöge did use Claude, but Claude used Lean, a programming language that codifies all math into “code” and is hence able to verify statements in programmatic way. Computers eat code much better than words, and I believe that if AI was to purely predict most likely next tokens and couldn’t run code we wouldn’t have this proof today.
 
-Mathematicians already have ways to put those steps together.
+<figure className="not-prose my-8 border border-border bg-[#faf9f7] px-4 py-4 text-[#22272b] sm:px-6">
+  <div className="grid gap-4 sm:grid-cols-2">
+    <div>
+      <p className="mb-2 font-semibold">In plain English</p>
+      <p>For any natural number x, if x = 2, then x + 3 = 5.</p>
+    </div>
+    <div className="min-w-0">
+      <p className="mb-2 font-semibold">In Lean</p>
+      <pre className="overflow-x-auto border border-[#d3d9de] p-3 text-xs"><code>{'example (x : Nat) (h : x = 2) : x + 3 = 5 := by\n  simp [h]'}</code></pre>
+    </div>
+  </div>
+  <figcaption className="mt-3 text-sm">Both sides say the same thing. Lean calls the assumption <code>h</code>. The proof uses it to replace x with 2, then simplifies 2 + 3 to 5.</figcaption>
+</figure>
 
-- **Direct proof.** Start from what you know and work toward the claim.
-- **Proof by contradiction.** Assume the claim is false and show that this leads to something impossible.
-- **Induction.** Prove the first case and show why each case implies the next, like knocking over a row of dominoes.
+### What is even a “proof” in math though?
 
-The same techniques work in Lean. In my thesis, I remember borrowing a step from a paper that said it was obvious. Naive me thought it could be “obvious” too in my thesis. My supervisor asked me to derive it, and the “obvious” took over a page of mathematical text.
+There are standard ways and rules for proving stuff in mathematics. The most common ways include:
+
+- **Direct proof.** If A ⇒ B, B ⇒ C, then A ⇒ C, etc. Just sequence of logical statements following from each other.
+- **Proof by contradiction.** Same as direct proof, but you start by turning your hypothesis around, imagining that it’s false. From that, you need to derive a conclusion that’s impossible.
+- **Induction.** You focus on proving first step & proving of the relationship “if true for case n, then true for case n+1”, and those two facts derive everything like a domino.
+
+Same techniques work in Lean.
+
+Fun fact: human mathematicians sometimes wave hands and say “this proof is obvious” for smaller claims in their work, but Lean states things precisely, which is why you can get to a lot of lines.
+
+In my university thesis, I once used a proof step from another paper, where it was stated as “obvious”. Naive me thought it could be “obvious” too in my thesis. My supervisor asked me to derive it, and the “obvious” took over a page of mathematical text.
 
 ### What Alpöge and Claude built
 
