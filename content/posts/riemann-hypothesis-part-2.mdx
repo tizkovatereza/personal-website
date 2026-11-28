@@ -13,7 +13,7 @@ On November 20, 2026, Levent Alpöge announced a proof of the Riemann hypothesis
 
 I wanted to see what Alpöge and Claude had actually done. I give Alpöge credit for seeing where to look, and I’ll show why that mattered. And how much of the original proof, all 17 million lines of Lean code, can we even decipher?
 
-**Update, November 26.** Andrew Sutherland’s end-to-end check of the original proof passed. It confirmed that the code proves the intended statements and uses only Lean’s standard assumptions, and three proof checkers accepted it. Luke Sernau and colleagues also released two shorter versions of the same proof in Lean, one about 76,000 lines and the other about 300,000, using the authors’ counts. Both passed Sutherland’s full suite of proof checks. Clay still lists the problem as “Active.” [Sutherland’s verification log](https://math.mit.edu/~drew/grh/) · [The shorter versions](https://github.com/lsernau/grh-lean) · [Checks of both shorter editions](https://math.mit.edu/~drew/shortgrh/) · [Clay’s status page](https://www.claymath.org/millennium/riemann-hypothesis/)
+**Update, November 26.** Andrew Sutherland’s end-to-end check of the original proof passed. It confirmed that the code proves the intended statements and uses only Lean’s standard assumptions, and three proof checkers accepted it. Luke Sernau and colleagues also released two shorter versions of the same proof in Lean, one about 76,000 lines and the other about 300,000, using the authors’ counts. Both passed Sutherland’s full suite of proof checks. **Status as of November 28:** the formal Lean proof has passed independent machine verification. Conventional peer review remains pending, and Clay still lists the problem as “Active.” [Sutherland’s verification log](https://math.mit.edu/~drew/grh/) · [The shorter versions](https://github.com/lsernau/grh-lean) · [Checks of both shorter editions](https://math.mit.edu/~drew/shortgrh/) · [Clay’s status page](https://www.claymath.org/millennium/riemann-hypothesis/)
 
 ## Let’s start with how Lean works
 
@@ -173,6 +173,9 @@ The blue line adds the effects together, so some waves can cancel others. A fast
 
 To put a ceiling on the excess, Alpöge borrowed an idea from a different problem in math. Sergei Stepanov had found a way to limit how many points can lie on a curve by using a polynomial. Alpöge wanted to see if the same kind of reasoning could put a ceiling on a sum over primes.
 
+<details>
+<summary>A side example of Stepanov’s polynomial trick</summary>
+
 The idea we need from Stepanov is that an equation can help us limit how many solutions another equation has. His examples use curves over finite fields. To see what he was counting, all we need here is arithmetic with remainders. [An introduction to Stepanov’s method](https://www.ias.edu/video/csdm/stepanov)
 
 Imagine working modulo 5, so every calculation ends by taking the remainder after dividing by 5. For the curve **y = x²**, choosing x = 2 gives y = 4. Choosing x = 3 also gives y = 4, because 9 leaves a remainder of 4. So (2, 4) and (3, 4) are two different points on the curve. With only five possible x values, we could list all the points in this example. For a more complicated equation, Stepanov’s method gives an upper limit on the number of coordinate pairs that satisfy it. Here that would mean how many pairs (x, y), with x and y each between 0 and 4, satisfy y = x² modulo 5.
@@ -213,10 +216,10 @@ Imagine working modulo 5, so every calculation ends by taking the remainder afte
     <span className="flex aspect-square items-center justify-center border-b border-r border-[#d3d9de]"></span>
     <span className="text-[#4a5568]">x</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
   </div>
-  <p className="mt-3 text-sm">The dots mark (0, 0), (1, 1), (2, 4), (3, 4), and (4, 1). The two dots on the top row show how 2² and 3² both leave a remainder of 4.</p>
+  <p className="mt-3 text-sm">The curve here is the set of dots, with no continuous line between them. The dots mark (0, 0), (1, 1), (2, 4), (3, 4), and (4, 1). The two dots on the top row show how 2² and 3² both leave a remainder of 4.</p>
 </figure>
 
-Here’s the trick. Keep the original equation, which tells us which pairs are on the curve. Then build a second function that gives zero when you plug in any of those pairs. If the second function can only have so many zeros, that gives us a ceiling on the number of pairs. Stepanov makes that ceiling tighter by making each point use up several zeros’ worth of room. That’s what a **repeated zero** does, and it’s easier to see with an ordinary polynomial in one variable.
+Here’s the trick. Keep the original equation, which tells us which pairs are on the curve. Then build a second function that gives zero when you plug in any of those pairs. We say that function *vanishes* at those points. If the second function can only have so many zeros, that gives us a ceiling on the number of pairs. Stepanov makes that ceiling tighter by making each point use up several zeros’ worth of room. That’s what a **repeated zero** does, and it’s easier to see with an ordinary polynomial in one variable.
 
 <div className="not-prose my-6 overflow-x-auto py-2 text-lg sm:text-xl"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>P</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msup><mrow><mo>(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mn>3</mn></msup><msup><mrow><mo>(</mo><mi>t</mi><mo>−</mo><mn>5</mn><mo>)</mo></mrow><mn>3</mn></msup></mrow></math></div>
 
@@ -226,9 +229,15 @@ Now imagine you can build a nonzero polynomial of degree at most 60, and every z
 
 On a curve, Stepanov uses the same counting idea with a function defined on the curve itself. The hard part is constructing a function that vanishes repeatedly at the points you care about, stays within a known limit on its total zeros counted with multiplicity, and isn’t zero everywhere on the curve. Each point then accounts for several of the available zeros. That’s the idea Alpöge wanted to carry over. What could play the role of a repeated zero when the things you’re counting are primes? [An exposition of Stepanov’s method](https://mathworld.wolfram.com/StepanovsMethod.html)
 
+</details>
+
 <h5 className="mb-2 mt-6 text-lg font-semibold">How theta lifts build divisibility</h5>
 
-Alpöge wanted something that could do the job of repeated zeros when the objects he cared about were integers and primes. A **theta lift** takes an automorphic form, a function with particular symmetries, and transfers information from it to a new form. In this construction the output of one lift becomes the input of the next. The chain builds up divisibility at selected primes. That divisibility plays the role of repeated vanishing in the earlier argument.
+Alpöge wanted something that could do the job of repeated zeros when the objects he cared about were integers and primes. A **theta lift** takes an automorphic form, a function that follows certain symmetry rules under transformations, and produces a new form in a different setting. Here the output of one lift becomes the input of the next.
+
+<div className="not-prose my-5 overflow-x-auto py-2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Starting form</mtext><mspace width="0.3em" /><mover><mo>⟶</mo><mtext>theta lift</mtext></mover><mspace width="0.3em" /><mtext>New form</mtext><mspace width="0.3em" /><mover><mo>⟶</mo><mtext>theta lift</mtext></mover><mspace width="0.3em" /><mtext>Next form</mtext><mo>⟶</mo><mo>⋯</mo></mrow></math></div>
+
+In Stepanov’s example, a repeated zero gives you several copies of the same polynomial factor. Here, chaining the lifts builds up divisibility by powers of selected primes. Geometry puts a limit on how much can build up, and that limit becomes a ceiling on the excess in the weighted prime sum.
 
 <h5 className="mb-2 mt-6 text-lg font-semibold">What carries over from Stepanov?</h5>
 
