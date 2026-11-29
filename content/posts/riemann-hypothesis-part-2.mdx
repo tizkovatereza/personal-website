@@ -265,7 +265,23 @@ On a curve, Stepanov uses the same counting idea with a function defined on the 
 
 <h5 className="mb-2 mt-6 text-lg font-semibold">How theta lifts build divisibility</h5>
 
-Alpöge wanted something that could do the job of repeated zeros when the objects he cared about were integers and primes. A **theta lift** takes an automorphic form, a function that follows certain symmetry rules under transformations, and produces a new form in a different setting. Here the output of one lift becomes the input of the next.
+Alpöge wanted something that could do the job of repeated zeros when the objects he cared about were integers and primes. A **theta lift** takes an automorphic form and produces another form in a different setting. What does an automorphic form look like? A familiar example is the modular form E₄. It takes a complex number z above the real axis and gives back a complex number. To calculate it, first set q = e raised to the power 2πiz. Then add up this series:
+
+<div className="not-prose my-5 overflow-x-auto py-2 text-lg"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>E</mi><mn>4</mn></msub><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>+</mo><mn>240</mn><mi>q</mi><mo>+</mo><mn>2160</mn><msup><mi>q</mi><mn>2</mn></msup><mo>+</mo><mn>6720</mn><msup><mi>q</mi><mn>3</mn></msup><mo>+</mo><mo>⋯</mo></mrow></math></div>
+
+The symmetry is a rule for what happens to the output when you change the input. Here are two input changes for the same function.
+
+<table>
+  <thead><tr><th scope="col">Change the input</th><th scope="col">What happens to the output</th></tr></thead>
+  <tbody>
+    <tr><td>Move z one unit to the right, to z + 1.</td><td>The output stays the same. In the formula, q makes one full turn and comes back to the same value.</td></tr>
+    <tr><td>Replace z with −1/z.</td><td>The output is multiplied by z⁴. For example, 2i maps to i/2, and E₄(i/2) is exactly 16 times E₄(2i).</td></tr>
+  </tbody>
+</table>
+
+So the values can change, but they change by a precise rule. The proof works with more elaborate forms. This example shows what the word *automorphic* is getting at before we get to the lifts. [The formula and transformation rules for E₄](https://doi.org/10.1093/ptep/ptab033)
+
+In the proof, the output of one theta lift becomes the input of the next.
 
 <div className="not-prose my-5 overflow-x-auto py-2"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mtext>Starting form</mtext><mspace width="0.3em" /><mover><mo>⟶</mo><mtext>theta lift</mtext></mover><mspace width="0.3em" /><mtext>New form</mtext><mspace width="0.3em" /><mover><mo>⟶</mo><mtext>theta lift</mtext></mover><mspace width="0.3em" /><mtext>Next form</mtext><mo>⟶</mo><mo>⋯</mo></mrow></math></div>
 
