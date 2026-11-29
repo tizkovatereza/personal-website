@@ -108,7 +108,7 @@ In [Part 1](/blog/riemann-hypothesis#counting-with-weights), we gave 2, 4, and 8
 
 Say we stop at 10. We include 2, 3, 4, 5, 7, 8, and 9. Take 4 as an example. It’s **2**², so we start with log(**2**), or about 0.693. Then we multiply by `10/4 − 1 = 1.5`. That gives about 1.04. The two 2s in **2**² have different jobs. The bold one is the prime that goes in the log. The exponent tells you how many copies of it make 4.
 
-Add the seven scores and the actual weighted total is about **9.11**. The smooth baseline for this scoring rule is `X × (log(X) − 1 − γ)`, where γ is a constant, about 0.5772. Plug in the same cutoff of 10 and you get about **7.25**. So the gap we’re studying is **9.11 − 7.25 ≈ 1.86**.
+Add the seven scores and the actual weighted total is about **9.11**. The smooth baseline for this scoring rule is `X × (log(X) − 1 − γ)`, where γ is a constant, about 0.5772. “Smooth” means the baseline’s slope changes gradually, with no sudden jumps or corners as you move the cutoff. The actual weighted total also changes continuously, but its slope changes abruptly when the cutoff reaches a prime or prime power. A “term” is one piece of a formula that gets added or subtracted. Plug in the same cutoff of 10 and you get about **7.25**. So the gap we’re studying is **9.11 − 7.25 ≈ 1.86**.
 
 <figure className="not-prose my-8 border border-border bg-[#faf9f7] px-4 py-4 text-[#22272b] sm:px-6">
   <figcaption className="mb-2 font-semibold">Subtract the baseline and the swings come into view</figcaption>
