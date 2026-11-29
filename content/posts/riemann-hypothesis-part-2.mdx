@@ -141,13 +141,22 @@ The symbol ∏ means to multiply the factors together. Per [Part 1](/blog/rieman
 
 We want a sum of scores for primes and their powers. Using logarithm turns the product format into a sum, because multiplying powers with the same base is basically adding their exponents. (E.g. 8 × 4 = 2³ × 2² = 2³⁺², so log₂(8 × 4) = log₂(8) + log₂(4).) I love that we already decompose this into high school math. ♡
 
-Taking the log lets us work with one prime’s factor at a time. But why differentiate? We want each prime to contribute a numerical score we can add up. In Euler’s product, the prime is tucked inside an expression like 2⁻ˢ. Differentiating with respect to s turns that dependence on 2 into an explicit multiplier, log(2), which we can use as a score.
+Taking the log separates Euler’s product into one piece per prime. Then we differentiate to turn the prime in the exponent into a score we can read off. For the prime 2, the result has a log(2) in front of every entry for 2, 4, 8, and so on. That’s why all powers of 2 start with the same score.
 
-To see it, write 2⁻ˢ as e raised to the power −s log(2). By the chain rule, the derivative is the original expression times the derivative of the exponent, −log(2). The minus sign in the negative derivative makes the score positive. When we take the negative derivative of the log of the **whole factor for 2**, we get `log(2) × 2⁻ˢ/(1 − 2⁻ˢ)`. Expand the fraction as a geometric series and you get `log(2) × (2⁻ˢ + 4⁻ˢ + 8⁻ˢ + …)`. Now you can read off the score directly. The same log(2) multiplies the entries for 2, 4, and 8.
+<details>
+<summary>How differentiating gives the log scores</summary>
 
-Do that for every prime and the resulting expression is `−ζ′(s)/ζ(s)`. It contains the log scores for all primes and prime powers. A calculation called an **inverse Mellin transform** reads out the scores up to X and gives them the extra weight `X/n − 1`. The same calculation lets us express W(X) in terms of zeta’s pole and zeros. [The calculation in the technical guide](https://nasqret.github.io/riemann-rev/guide/proof-guide.pdf#page=2)
+Write 2⁻ˢ as e raised to the power −s log(2). The chain rule says its derivative is 2⁻ˢ times −log(2), the derivative of the exponent. Take the negative derivative of the log of the whole factor for 2 and you get `log(2) × 2⁻ˢ/(1 − 2⁻ˢ)`. The fraction expands to `2⁻ˢ + 4⁻ˢ + 8⁻ˢ + …`, so log(2) multiplies every entry.
 
-The smooth baseline for this scoring rule is `X × (log(X) − 1 − γ)`, where γ is about 0.5772. “Smooth” here means its slope changes without sudden jumps or corners. The actual weighted total is continuous too, but its slope changes abruptly when a new prime or prime power starts contributing. At X = 10 the baseline is about **7.25**, so the gap is **9.11 − 7.25 ≈ 1.86**.
+Do the same for every prime and the sum is `−ζ′(s)/ζ(s)`. An inverse Mellin transform takes those entries, applies the cutoff and the weight `X/n − 1`, and gives W(X). It also lets us express that same total using zeta’s pole and zeros. [The calculation in the technical guide](https://nasqret.github.io/riemann-rev/guide/proof-guide.pdf#page=2)
+
+</details>
+
+##### Compare the total with its baseline
+
+We already added the scores at X = 10 and got about **9.11**. Now calculate the baseline separately. For this scoring rule, it’s `X × (log(X) − 1 − γ)`, where γ is about 0.5772. Plug in 10 and you get about **7.25**. That leaves a gap of **9.11 − 7.25 ≈ 1.86**. Repeat this subtraction at other cutoffs and you get the blue curve below.
+
+The baseline is smooth because its slope changes without sudden corners. The actual weighted total is continuous too, but its slope changes abruptly when a new prime or prime power starts contributing.
 
 <figure className="not-prose my-8 border border-border bg-[#faf9f7] px-4 py-4 text-[#22272b] sm:px-6">
   <figcaption className="mb-2 font-semibold">Subtract the baseline and the swings come into view</figcaption>
@@ -194,7 +203,7 @@ That’s why it helps to bound the gap. A zero farther to the right contributes 
 
 #### 2. Build a ceiling using geometry
 
-To put a ceiling on the excess, Alpöge borrowed an idea from a different problem in math. Sergei Stepanov had found a way to limit how many points can lie on a curve by using a polynomial. Alpöge wanted to see if the same kind of reasoning could put a ceiling on a sum over primes.
+To put a ceiling on the excess, Alpöge borrowed an idea from a different problem in math. In 1969, [Sergei Stepanov](https://doi.org/10.1070/IM1969v003n05ABEH000834) published a method for bounding how many points lie on certain curves over a finite field. Alpöge wanted to see if the same kind of reasoning could put a ceiling on a sum over primes.
 
 <details>
 <summary>A side example of Stepanov’s polynomial trick</summary>
