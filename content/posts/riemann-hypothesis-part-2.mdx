@@ -123,7 +123,7 @@ We will now introduce a way to score primes in a way that is somehow related to 
   <li>If n is not prime or a power of a prime, it automatically scores zero. Otherwise, the scoring formula is log(p)(X/n − 1), where p is the prime that n is composed from. (E.g. for n = 4, 4 = 2², so p = 2.)</li>
 </ol>
 
-<div className="not-prose my-5 overflow-x-auto py-2 text-lg"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>score</mi><mi>X</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mo stretchy="true">{</mo><mtable columnalign="left left"><mtr><mtd><mi>log</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>(</mo><mfrac><mi>X</mi><mi>n</mi></mfrac><mo>−</mo><mn>1</mn><mo>)</mo></mtd><mtd><mtext>if </mtext><mi>n</mi><mo>≤</mo><mi>X</mi><mtext> and </mtext><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math></div>
+<div className="not-prose my-5 overflow-x-auto py-2 text-lg"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>score</mi><mi>X</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mo stretchy="true">&#123;</mo><mtable columnalign="left left"><mtr><mtd><mi>log</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>(</mo><mfrac><mi>X</mi><mi>n</mi></mfrac><mo>−</mo><mn>1</mn><mo>)</mo></mtd><mtd><mtext>if </mtext><mi>n</mi><mo>≤</mo><mi>X</mi><mtext> and </mtext><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math></div>
 
 Here p is a prime, k is a positive integer, and log is the natural logarithm.
 
