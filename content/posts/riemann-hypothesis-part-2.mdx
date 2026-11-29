@@ -92,23 +92,60 @@ I would summarize the Riemann hypothesis proof into three core ideas:
 2. …compare weighted total with baseline at each point, which gives us certain difference, but we find a smart way to cap how big this difference can be. We apply ideas from [Stepanov](https://doi.org/10.1070/IM1969v003n05ABEH000834) and something called theta lifts…
 3. …that cap, or ceiling, will be used to locate the zeros of Riemann zeta function. We will use that to show that if zeros were on the right (and hence by symmetry, on left too) of ½, that ceiling would be exceeded.
 
-In [Part 1](/blog/riemann-hypothesis), we compared the actual count of primes with a smooth estimate. At 100, the staircase counts 25 primes and the smooth curve estimates about 30.
+#### Part 1: Score the primes and primes’ powers
 
-![The actual prime count and its smooth estimate, with their gap marked at 100](/images/blog/riemann/prime-count-staircase.png)
+Just to keep that in mind, the ultimate goal is to prove that every nontrivial zero of the zeta function has real part ½.
 
-The proof uses the same idea of comparing a total with a smooth baseline. Here the total adds up scores for primes and prime powers, so it has a different baseline. It’s the gap between that weighted total and its baseline that the proof needs to bound.
+We will now introduce a way to score primes in a way that is somehow related to zeros of that function. Let’s not care how for now. Our way of scoring will be:
 
-#### 1. Measure how far a weighted sum over primes strays
+1. Pick any “cutoff” number X. Let’s do an example, picking X = 10.
+2. We score every positive integer n up to X. So for example, if X = 10, then we create scores for n = 1, 2, 3, …, 9. At 10 itself the weight is zero.
 
-We want to know where the zeros of zeta can be. The proof finds something we can calculate from primes that also has a formula in terms of the zeros. Let’s calculate it from primes first. Then we can look at the same number from the zeta side.
+<figure className="not-prose my-6 border border-border bg-[#faf9f7] px-4 py-4 text-[#22272b]">
+  <svg viewBox="0 0 500 105" role="img" aria-label="Number line. The integers 1 through 9 are before the fixed cutoff at 10." className="block w-full">
+    <path d="M28 57H475M468 52L475 57L468 62" fill="none" stroke="#4a5568" strokeWidth="1.5" />
+    <path d="M434 30V72" stroke="#326f64" strokeWidth="2" />
+    <text x="434" y="22" textAnchor="middle" fill="#326f64" fontSize="17">X = 10 fixed</text>
+    <circle cx="38" cy="57" r="4" fill="#245b99" /><text x="38" y="88" textAnchor="middle" fill="#22272b" fontSize="17">1</text>
+    <circle cx="82" cy="57" r="4" fill="#245b99" /><text x="82" y="88" textAnchor="middle" fill="#22272b" fontSize="17">2</text>
+    <circle cx="126" cy="57" r="4" fill="#245b99" /><text x="126" y="88" textAnchor="middle" fill="#22272b" fontSize="17">3</text>
+    <circle cx="170" cy="57" r="4" fill="#245b99" /><text x="170" y="88" textAnchor="middle" fill="#22272b" fontSize="17">4</text>
+    <circle cx="214" cy="57" r="4" fill="#245b99" /><text x="214" y="88" textAnchor="middle" fill="#22272b" fontSize="17">5</text>
+    <circle cx="258" cy="57" r="4" fill="#245b99" /><text x="258" y="88" textAnchor="middle" fill="#22272b" fontSize="17">6</text>
+    <circle cx="302" cy="57" r="4" fill="#245b99" /><text x="302" y="88" textAnchor="middle" fill="#22272b" fontSize="17">7</text>
+    <circle cx="346" cy="57" r="4" fill="#245b99" /><text x="346" y="88" textAnchor="middle" fill="#22272b" fontSize="17">8</text>
+    <circle cx="390" cy="57" r="4" fill="#245b99" /><text x="390" y="88" textAnchor="middle" fill="#22272b" fontSize="17">9</text>
+    <circle cx="434" cy="57" r="4" fill="#326f64" /><text x="434" y="88" textAnchor="middle" fill="#22272b" fontSize="17">10</text>
+  </svg>
+</figure>
 
-##### Calculate the total from the primes
+<ol start="3">
+  <li>If n is not prime or a power of a prime, it automatically scores zero. Otherwise, the scoring formula is log(p)(X/n − 1), where p is the prime that n is composed from. (E.g. for n = 4, 4 = 2², so p = 2.)</li>
+</ol>
 
-In [Part 1](/blog/riemann-hypothesis#counting-with-weights), we gave 2, 4, and 8 the same score, log(2), because they’re all powers of 2. Here the proof adds one more factor. If the cutoff is X and the number we’re scoring is n, we multiply its log score by `X/n − 1`. This is part of how the proof sets up the sum. Stepanov’s idea comes in later, when we need to bound it.
+<div className="not-prose my-5 overflow-x-auto py-2 text-lg"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>score</mi><mi>X</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mo stretchy="true">{</mo><mtable columnalign="left left"><mtr><mtd><mi>log</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>(</mo><mfrac><mi>X</mi><mi>n</mi></mfrac><mo>−</mo><mn>1</mn><mo>)</mo></mtd><mtd><mtext>if </mtext><mi>n</mi><mo>≤</mo><mi>X</mi><mtext> and </mtext><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math></div>
 
-Say we stop at 10. We include 2, 3, 4, 5, 7, 8, and 9. Take 4 as an example. It’s **2**², so we start with log(**2**), or about 0.693. Then we multiply by `10/4 − 1 = 1.5`. That gives about 1.04. The two 2s in **2**² have different jobs. The bold one is the prime that goes in the log. The exponent tells you how many copies of it make 4.
+Here p is a prime, k is a positive integer, and log is the natural logarithm.
 
-Add the seven scores and the actual weighted total is about **9.11**. The smooth baseline for this scoring rule is `X × (log(X) − 1 − γ)`, where γ is a constant, about 0.5772. “Smooth” means the baseline’s slope changes gradually, with no sudden jumps or corners as you move the cutoff. The actual weighted total also changes continuously, but its slope changes abruptly when the cutoff reaches a prime or prime power. A “term” is one piece of a formula that gets added or subtracted. Plug in the same cutoff of 10 and you get about **7.25**. So the gap we’re studying is **9.11 − 7.25 ≈ 1.86**.
+<ol start="4">
+  <li>And finally, we sum up these scores of all the integers before our fixed X. So for X = 10, it is:</li>
+</ol>
+
+<div className="not-prose my-5 overflow-x-auto py-2 text-lg"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>W</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo>∈</mo><mi>ℤ</mi><mo>,</mo><mn>1</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mi>X</mi></mrow></munder><msub><mi>score</mi><mi>X</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>,</mo><mspace width="0.6em" /><mi>W</mi><mo>(</mo><mn>10</mn><mo>)</mo><mo>≈</mo><mn>9.11</mn></mrow></math></div>
+
+Now, my favorite part: intuition for this. This scoring is a little tool that will help us later, because it appears naturally in zeta. Let’s recall that zeta can be written as the “Euler’s product”, with each prime appearing once in that factor format.
+
+<div className="not-prose my-5 overflow-x-auto py-2 text-lg"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>ζ</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><munder><mo>∏</mo><mtext>p prime</mtext></munder><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mi>p</mi><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>·</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mn>3</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>·</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mn>5</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>⋯</mo></mrow></math></div>
+
+The symbol ∏ means to multiply the factors together. This product formula holds when the real part of s is greater than 1.
+
+We want a sum of scores for primes and their powers. Using logarithm turns the product format into a sum, because multiplying powers with the same base is basically adding their exponents. (E.g. 8 × 4 = 2³ × 2² = 2³⁺², so log₂(8 × 4) = log₂(8) + log₂(4).) I love that we already decompose this into high school math. ♡
+
+Taking the log lets us work with one prime’s factor at a time. Then we differentiate. For example, write 2⁻ˢ as exp(−s log 2). Differentiation brings down −log 2. If we take the negative derivative of the log of the **whole factor for 2**, we get `log(2) × 2⁻ˢ/(1 − 2⁻ˢ)`. Expand the fraction as a geometric series and you get `log(2) × (2⁻ˢ + 4⁻ˢ + 8⁻ˢ + …)`. That’s where the same log(2) score for 2, 4, and 8 comes from.
+
+Do that for every prime and the resulting expression is `−ζ′(s)/ζ(s)`. It contains the log scores for all primes and prime powers. A calculation called an **inverse Mellin transform** reads out the scores up to X and gives them the extra weight `X/n − 1`. The same calculation lets us express W(X) in terms of zeta’s pole and zeros. [The calculation in the technical guide](https://nasqret.github.io/riemann-rev/guide/proof-guide.pdf#page=2)
+
+The smooth baseline for this scoring rule is `X × (log(X) − 1 − γ)`, where γ is about 0.5772. “Smooth” here means its slope changes without sudden jumps or corners. The actual weighted total is continuous too, but its slope changes abruptly when a new prime or prime power starts contributing. At X = 10 the baseline is about **7.25**, so the gap is **9.11 − 7.25 ≈ 1.86**.
 
 <figure className="not-prose my-8 border border-border bg-[#faf9f7] px-4 py-4 text-[#22272b] sm:px-6">
   <figcaption className="mb-2 font-semibold">Subtract the baseline and the swings come into view</figcaption>
@@ -127,12 +164,6 @@ Add the seven scores and the actual weighted total is about **9.11**. The smooth
   </svg>
   <p className="mt-2 text-sm">At the left edge, X is 10 and the blue line is at the gap we just calculated, about 1.86. Each point farther right repeats that subtraction at a new cutoff. The dashed line marks a gap of zero, where the weighted total and the baseline would agree.</p>
 </figure>
-
-##### Where zeta enters the calculation
-
-Euler wrote zeta as a product with one factor for each prime. Taking the log turns that product into a sum, and differentiating gives the ratio `−ζ′(s)/ζ(s)`. The part from prime 2 becomes `log(2) × (1/2ˢ + 1/4ˢ + 1/8ˢ + …)`. The part from prime 3 does the same thing with `log(3)` and the powers of 3. That’s where the log scores are hiding. In this formula, s is the input to zeta. X is still the cutoff we choose.
-
-We need a way to keep only entries up to X and give each one the extra weight `X/n − 1`. The calculation uses an inverse Mellin transform, a way to recover a function from how it’s encoded in a complex variable. Here it amounts to combining the zeta ratio with `Xˢ/[s(s−1)]` in a complex integral. For each entry `1/nˢ`, this gives weight `X/n − 1` when n is below X and zero otherwise. That’s why this particular factor shows up. [The calculation in the technical guide](https://nasqret.github.io/riemann-rev/guide/proof-guide.pdf#page=2)
 
 ##### Why the pole gives a baseline
 
