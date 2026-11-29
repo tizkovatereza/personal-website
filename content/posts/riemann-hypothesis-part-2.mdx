@@ -123,7 +123,7 @@ We will now introduce a way to score primes in a way that is somehow related to 
   <li>If n is not prime or a power of a prime, it automatically scores zero. Otherwise, the scoring formula is log(p)(X/n − 1), where p is the prime that n is composed from. (E.g. for n = 4, 4 = 2², so p = 2.)</li>
 </ol>
 
-<div className="not-prose my-5 overflow-x-auto py-2 text-lg"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>score</mi><mi>X</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>=</mo><mo stretchy="true">&#123;</mo><mtable columnalign="left left"><mtr><mtd><mi>log</mi><mo>(</mo><mi>p</mi><mo>)</mo><mo>(</mo><mfrac><mi>X</mi><mi>n</mi></mfrac><mo>−</mo><mn>1</mn><mo>)</mo></mtd><mtd><mtext>if </mtext><mi>n</mi><mo>≤</mo><mi>X</mi><mtext> and </mtext><mi>n</mi><mo>=</mo><msup><mi>p</mi><mi>k</mi></msup></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mtext>otherwise</mtext></mtd></mtr></mtable></mrow></math></div>
+<div className="not-prose my-5 py-2"><img className="mx-auto block h-auto max-w-full dark:invert" src="/images/blog/riemann/scoring-rule.svg" alt="Score at cutoff X for n equals log of p times (X divided by n minus 1) if n is at most X and n equals p to the power k, and zero otherwise." /></div>
 
 Here p is a prime, k is a positive integer, and log is the natural logarithm.
 
@@ -131,11 +131,11 @@ Here p is a prime, k is a positive integer, and log is the natural logarithm.
   <li>And finally, we sum up these scores of all the integers before our fixed X. So for X = 10, it is:</li>
 </ol>
 
-<div className="not-prose my-5 overflow-x-auto py-2 text-lg"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>W</mi><mo>(</mo><mi>X</mi><mo>)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>n</mi><mo>∈</mo><mi>ℤ</mi><mo>,</mo><mn>1</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mi>X</mi></mrow></munder><msub><mi>score</mi><mi>X</mi></msub><mo>(</mo><mi>n</mi><mo>)</mo><mo>,</mo><mspace width="0.6em" /><mi>W</mi><mo>(</mo><mn>10</mn><mo>)</mo><mo>≈</mo><mn>9.11</mn></mrow></math></div>
+<div className="not-prose my-5 py-2"><img className="mx-auto block h-auto max-w-full dark:invert" src="/images/blog/riemann/weighted-total.svg" alt="W of X equals the sum of the scores for integers n from 1 through X. W of 10 is about 9.11." /></div>
 
 Now, my favorite part: intuition for this. This scoring is a little tool that will help us later, because it appears naturally in zeta. Let’s recall that zeta can be written as the “Euler’s product”, with each prime appearing once in that factor format.
 
-<div className="not-prose my-5 overflow-x-auto py-2 text-lg"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>ζ</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><munder><mo>∏</mo><mtext>p prime</mtext></munder><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mi>p</mi><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>·</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mn>3</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>·</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><msup><mn>5</mn><mrow><mo>−</mo><mi>s</mi></mrow></msup></mrow></mfrac><mo>⋯</mo></mrow></math></div>
+<div className="not-prose my-5 py-2"><img className="mx-auto block h-auto max-w-full dark:invert" src="/images/blog/riemann/euler-product.svg" alt="Zeta of s equals the product over primes p of 1 over (1 minus p to the power negative s), expanded for primes 2, 3, and 5." /></div>
 
 The symbol ∏ means to multiply the factors together. This product formula holds when the real part of s is greater than 1.
 
