@@ -141,7 +141,9 @@ The symbol ∏ means to multiply the factors together. This product formula hold
 
 We want a sum of scores for primes and their powers. Using logarithm turns the product format into a sum, because multiplying powers with the same base is basically adding their exponents. (E.g. 8 × 4 = 2³ × 2² = 2³⁺², so log₂(8 × 4) = log₂(8) + log₂(4).) I love that we already decompose this into high school math. ♡
 
-Taking the log lets us work with one prime’s factor at a time. Then we differentiate. For example, write 2⁻ˢ as exp(−s log 2). Differentiation brings down −log 2. If we take the negative derivative of the log of the **whole factor for 2**, we get `log(2) × 2⁻ˢ/(1 − 2⁻ˢ)`. Expand the fraction as a geometric series and you get `log(2) × (2⁻ˢ + 4⁻ˢ + 8⁻ˢ + …)`. That’s where the same log(2) score for 2, 4, and 8 comes from.
+Taking the log lets us work with one prime’s factor at a time. But why differentiate? We want each prime to contribute a numerical score we can add up. In Euler’s product, the prime is tucked inside an expression like 2⁻ˢ. Differentiating with respect to s turns that dependence on 2 into an explicit multiplier, log(2), which we can use as a score.
+
+To see it, write 2⁻ˢ as e raised to the power −s log(2). By the chain rule, the derivative is the original expression times the derivative of the exponent, −log(2). The minus sign in the negative derivative makes the score positive. When we take the negative derivative of the log of the **whole factor for 2**, we get `log(2) × 2⁻ˢ/(1 − 2⁻ˢ)`. Expand the fraction as a geometric series and you get `log(2) × (2⁻ˢ + 4⁻ˢ + 8⁻ˢ + …)`. Now you can read off the score directly. The same log(2) multiplies the entries for 2, 4, and 8.
 
 Do that for every prime and the resulting expression is `−ζ′(s)/ζ(s)`. It contains the log scores for all primes and prime powers. A calculation called an **inverse Mellin transform** reads out the scores up to X and gives them the extra weight `X/n − 1`. The same calculation lets us express W(X) in terms of zeta’s pole and zeros. [The calculation in the technical guide](https://nasqret.github.io/riemann-rev/guide/proof-guide.pdf#page=2)
 
