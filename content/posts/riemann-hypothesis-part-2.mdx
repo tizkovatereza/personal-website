@@ -56,16 +56,15 @@ Same techniques work in Lean.
 
 Fun fact: human mathematicians sometimes wave hands and say “this proof is obvious” for smaller claims in their work, but Lean states things precisely, which is why you can get to a lot of lines.
 
-In my university thesis, I once used a proof step from another paper, where it was stated as “obvious”. Naive me thought it could be “obvious” too in my thesis. My supervisor asked me to derive it, and the “obvious” took over a page of mathematical text.
+In my university thesis, I once used a proof step from another paper, where it was stated as “obvious”. Naive me thought I could get away with “obvious” in my work too, but my supervisor asked me to derive the claim, which took over a page of mathematical text.
 
-### What Alpöge and Claude built
+### TL;DR What Alpöge and Claude built
 
-Alpöge [says](https://alpo.ge/remark.pdf#page=1) he guided the work from a simpler problem toward the one they needed to solve. He credits Claude with important mathematical ideas along the way. One example was figuring out how to combine tools called *theta lifts* to adapt an earlier method from a different setting. They developed the argument and formalized it as a Lean library of roughly 17 million lines.
-
-They built on [Mathlib](https://leanprover-community.github.io/), a shared collection of definitions, theorems, and proofs written in Lean. Mathlib already had a definition of the zeta function and spelled out what the Riemann hypothesis says about its zeros. In the first file below, `RiemannHypothesis` is the name Mathlib gives to that statement. Alpöge and Claude supplied the proof, and reviewers could check that it proved the exact statement Mathlib already had. [The Lean community’s verification report](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+Alpöge credits Claude with important ideas along the way. Technically, they built the proof on [Mathlib](https://leanprover-community.github.io/), a shared collection of definitions, theorems, and proofs written in Lean.
 
 <figure className="not-prose my-8 border border-border bg-[#faf9f7] px-4 py-4 text-[#22272b] sm:px-6">
   <figcaption className="mb-4 text-sm">A look inside the original Lean library</figcaption>
+  <p className="mb-4">In plain English: Every nontrivial zero of the Riemann zeta function has real part ½.</p>
   <div className="space-y-4">
     <div>
       <p className="text-xs text-[#4a5568]">Main.lean</p>
@@ -79,17 +78,15 @@ They built on [Mathlib](https://leanprover-community.github.io/), a shared colle
   <p className="mt-3 text-sm">The first file states the Riemann hypothesis and points to <code>rhOfAll</code>. The second shows where that result is defined and which earlier result it uses.</p>
 </figure>
 
-Those 17 million lines include definitions, existing results written in Lean, and intermediate results the new argument needs. The 250,000-page figure Alpöge mentions was from an attempt at a prose write-up. But what I would actually consider the proof itself in this case, was the Lean library. [Alpöge’s announcement](https://alpo.ge/remark.pdf) · [The Lean community’s verification report](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
-
-**Disclaimer:** I’m not trying to rewrite the complete proof here. I want to focus on a few interesting techniques and how Alpöge and Claude thought through the problem.
+It’s impossible for me, a simple human, to deconstruct the complete proof here, but rather explore the key interesting thoughts and techniques there.
 
 ### What the proof actually does
 
-To understand at least parts of Alpöge’s proof, I would summarize it as three core ideas.
+I would summarize the Riemann hypothesis proof into three core ideas:
 
-1. **Give the primes a score.** Pick a stopping point, say 10. Give each prime and prime power up to 10 a numerical score, then add the scores. Those scores are the “weighted contributions.” The stopping point tells you which numbers to include, and the example below shows how to calculate their scores. Compare the total with a baseline that describes how it usually grows.
-2. **Put a ceiling on the gap.** Use geometry to limit how far the total can rise above that baseline over certain long stretches of stopping points.
-3. **Use that ceiling to locate the zeros.** The Riemann hypothesis says that all the nontrivial zeros of the zeta function lie on the vertical line where the real part is ½. The farther right a zero is, the faster its contribution to the swings grows as you count farther out. A zero to the right of ½ would produce swings that grow faster than the ceiling allows. Later we’ll see why those swings must show up as a spike above the ceiling, even when some waves cancel each other. The proof rules that out, and symmetry rules out zeros to the left. [Siniša Slijepčević’s outline of the proof](https://hexagonmath.org/pdf/2611.00812v1)
+1. Create a way to assign scores to primes and their powers. We call the sum of these scores the weighted total.
+2. Compare the weighted total with the baseline at each point, which gives us a certain difference. We find a smart way to cap how big this difference can be. We apply ideas from [Stepanov](https://doi.org/10.1070/IM1969v003n05ABEH000834) and something called theta lifts.
+3. That cap, or ceiling, will be used to locate the zeros of the Riemann zeta function. We will use it to show that if zeros were on the right of ½, that ceiling would be exceeded. Symmetry rules out zeros on the left too. [Siniša Slijepčević’s outline of the proof](https://hexagonmath.org/pdf/2611.00812v1)
 
 In [Part 1](/blog/riemann-hypothesis), we compared the actual count of primes with a smooth estimate. At 100, the staircase counts 25 primes and the smooth curve estimates about 30.
 
