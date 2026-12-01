@@ -4,10 +4,10 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'About | Tereza Tizkova',
-  description: 'About Tereza Tizkova - Founding team member at E2B, leading marketing and growth',
+  description: 'About Tereza Tizkova - Factory and former founding team member at E2B',
   openGraph: {
     title: 'About',
-    description: 'Founding team member at E2B, leading marketing and growth',
+    description: 'Factory and former founding team member at E2B',
     images: [{ url: 'https://www.terezatizkova.com/api/og?title=About&subtitle=Tereza%20Tizkova', width: 1200, height: 630 }],
   },
   twitter: {
@@ -17,19 +17,24 @@ export const metadata: Metadata = {
 }
 
 const e2bAchievements = [
-  'Built and maintain Awesome AI Agents — the most popular open-source list of AI agents (26K+ GitHub stars)',
-  'Co-created and taught "Building Coding Agents with Tool Execution" course on DeepLearning.AI with Andrew Ng\'s team',
-  'Organized multiple AI hackathons including the first E2B hackathon in Prague (50+ hackers) and Code Interpreting hackathons in SF with partners like Fireworks AI',
-  'Grew E2B from pre-seed to Series A — shaped product positioning, ran partnerships with Groq, Mistral, LangChain, managed launches, billboard campaigns, and got E2B into AWS Marketplace',
-  'Built developer community across X, LinkedIn, Discord, and newsletter. Organized offline events in San Francisco and Prague (100-200 attendees). Ran workshops and ambassador programs',
+  'Built developer community, content, and growth programs from the ground up.',
+  'Led product positioning, launches, and partnerships with Groq, Mistral, and LangChain.',
+  'Co-created a DeepLearning.AI course and organized AI hackathons in San Francisco and Prague.',
 ]
 
 const jobs = [
   {
+    role: 'AI software development',
+    company: 'Factory',
+    location: 'San Francisco',
+    date: 'Present',
+    description: 'Working in AI-powered software development.',
+  },
+  {
     role: 'Founding Member',
     company: 'E2B',
     location: 'San Francisco',
-    date: 'Jun 2023 – Present',
+    date: 'From Jun 2023',
     description: 'First hire at an AI infrastructure startup. Leading marketing and growth activities. Built content, developer relations, and community from zero.',
     achievements: e2bAchievements,
   },
@@ -126,9 +131,9 @@ export default function AboutPage() {
           
           {/* Intro paragraph */}
           <p className="font-light text-[15px] sm:text-[17px] text-secondary leading-[1.8] max-w-2xl">
-            Hi, I&apos;m Tereza. Thanks for stopping by here. I&apos;m a founding team member at{' '}
+            Hi, I&apos;m Tereza. Thanks for stopping by here. I&apos;m currently at Factory and previously was a founding team member at{' '}
             <a href="https://e2b.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">E2B</a>, 
-            leading marketing and growth activities since day one. Originally from Prague, now based in San Francisco 
+            where I led marketing and growth activities from day one. Originally from Prague, now based in San Francisco 
             as an O-1 visa holder. I studied mathematics at Charles University and somehow ended up 
             in AI infrastructure. I do a lot of writing, talks, courses, and developer content that has helped define a new market category around AI sandboxes. I love to learn from others, and try to fail at something new occasionally.
           </p>
@@ -145,7 +150,7 @@ export default function AboutPage() {
         <section className="mb-20">
           <h2 className="font-serif text-[28px] sm:text-[32px] tracking-[-0.02em] mb-10">Experience</h2>
           
-          <div className="relative pl-6 sm:pl-8 border-l border-border">
+          <div className="relative border-l border-border">
             {jobs.map((job, index) => (
               <div key={index} className="relative pb-10 last:pb-0">
                 {/* Node */}
@@ -187,7 +192,7 @@ export default function AboutPage() {
         <section className="mb-20">
           <h2 className="font-serif text-[28px] sm:text-[32px] tracking-[-0.02em] mb-10">Education</h2>
           
-          <div className="relative pl-6 sm:pl-8 border-l border-border">
+          <div className="relative border-l border-border">
             {education.map((edu, index) => (
               <div key={index} className="relative pb-8 last:pb-0">
                 {/* Node */}
