@@ -32,7 +32,7 @@ const jobs = [
     achievements: [
       'Own growth metrics including daily sign-ups and activation rate.',
       'Lead product launches, including Factory Router, and go-to-market campaigns.',
-      'Work on AEO, ecosystem growth, paid acquisition, and growth engineering.',
+      'Increased AEO visibility from 1.9% to 6.3% and scaled paid acquisition.',
     ],
   },
   {
