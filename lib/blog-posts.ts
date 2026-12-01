@@ -23,6 +23,7 @@ export const blogPosts: BlogPost[] = [
     subtitle: "What Lean checked in Levent Alpöge’s Claude-assisted proof, how the argument works, and where the competing claims fit in",
     image: "/images/blog/riemann/golem.webp",
     url: "/blog/riemann-hypothesis-part-2",
+    draft: true,
     isNew: true,
     isInternal: true,
     category: "math"
@@ -33,6 +34,7 @@ export const blogPosts: BlogPost[] = [
     subtitle: "A visual explanation of primes, the zeta function, and why its zeros matter",
     image: "/images/blog/riemann/golem.webp",
     url: "/blog/riemann-hypothesis",
+    draft: true,
     isNew: true,
     isInternal: true,
     category: "math"
