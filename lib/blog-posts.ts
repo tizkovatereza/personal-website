@@ -23,7 +23,6 @@ export const blogPosts: BlogPost[] = [
     subtitle: "What it would mean for AI to solve writing.",
     image: "",
     url: "/blog/why-ai-wont-solve-writing",
-    draft: true,
     isInternal: true,
     isNew: true,
     category: "ai",
