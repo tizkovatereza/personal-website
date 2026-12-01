@@ -5,7 +5,6 @@ export default function AdventPage() {
     <Link href="/blog/drafts" className="text-sm text-secondary">← Drafts</Link>
     <h1 className="font-serif text-[40px] sm:text-[48px] mt-6 mb-8">Advent of Writing 2026</h1>
     <p className="mb-10"><a href="https://www.topicsapp.net/advent-of-writing" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Advent of Writing — daily topics and prompts ↗</a></p>
-    <h2 className="font-serif text-2xl mb-4">My entries</h2>
     <div className="divide-y divide-border border-y border-border">{Array.from({length:24},(_,i)=>i===0 ? <Link key={i} href="/blog/drafts/advent-2026/december-1" className="block py-4 hover:text-primary"><span className="font-mono text-xs text-secondary">December 1 · Draft</span><h3 className="mt-1 text-xl">Why AI Won&apos;t Solve Writing</h3></Link> : i===23 ? <Link key={i} href="/blog/drafts/advent-2026/december-24" className="block py-4 hover:text-primary"><span className="font-mono text-xs text-secondary">December 24 · Draft</span><h3 className="mt-1 text-xl">About my boyfriend</h3></Link> : <div key={i} className="flex items-center justify-between py-4"><span>December {i+1}</span><span className="text-xs font-mono text-secondary">Not written yet</span></div>)}</div>
   </main>
 }
