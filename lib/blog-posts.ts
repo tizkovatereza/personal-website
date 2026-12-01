@@ -18,6 +18,17 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    title: "Why AI Won't Solve Writing",
+    date: "Dec 1, 2026",
+    subtitle: "What it would mean for AI to solve writing.",
+    image: "",
+    url: "/blog/why-ai-wont-solve-writing",
+    isInternal: true,
+    isNew: true,
+    category: "ai",
+    label: "Advent of Writing · Day 1"
+  },
+  {
     title: "The Riemann Hypothesis, Part 2, Was It Proven?",
     date: "Nov 21, 2026",
     subtitle: "What Lean checked in Levent Alpöge’s Claude-assisted proof, how the argument works, and where the competing claims fit in",
