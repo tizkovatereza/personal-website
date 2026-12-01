@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from 'react'
-import { Heart } from 'lucide-react'
+import { Heart, MessageCircle } from 'lucide-react'
 
 interface WritingLikeCountProps {
   source: string
@@ -42,4 +42,20 @@ export function WritingLikeCount({ source, slug, count }: WritingLikeCountProps)
       <span>{label}</span>
     </span>
   )
+}
+
+export function WritingCommentCount({ slug, count }: { slug?: string; count?: number }) {
+  const [nativeCount, setNativeCount] = useState<number | null>(null)
+  useEffect(() => {
+    if (!slug) return
+    const controller = new AbortController()
+    fetch('/api/comments?slug=' + encodeURIComponent(slug), { signal: controller.signal })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { if (!controller.signal.aborted && Number.isSafeInteger(data?.count)) setNativeCount(data.count) })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [slug])
+  const value = slug ? nativeCount : count
+  if (value == null) return null
+  return <span className="inline-flex items-center gap-1.5"><MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />{value} {value === 1 ? 'comment' : 'comments'}</span>
 }
