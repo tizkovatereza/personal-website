@@ -22,11 +22,11 @@ export const revalidate = 3600
 export default async function BlogPage() {
   const posts = await getWritingPosts()
   return (
-    <div className="mx-auto min-h-screen max-w-[56rem] px-6 pb-24 pt-12 sm:px-10 sm:pt-16 lg:pt-20">
+    <div className="min-h-screen max-w-5xl mx-auto px-6 sm:px-12 md:px-16 lg:px-20 py-16 sm:py-24">
       <header className="mb-9 space-y-5">
         <div>
-          <h1 className="mb-3 text-[44px] leading-none sm:text-[52px] lg:text-[60px]">Writing</h1>
-          <p className="max-w-[51ch] text-[18px] leading-[1.55] text-secondary sm:text-[20px]">
+          <h1 className="font-serif font-normal text-[40px] sm:text-[48px] md:text-[56px] tracking-[-0.02em] text-foreground mb-6">Writing</h1>
+          <p className="font-light text-[15px] sm:text-[17px] text-secondary leading-[1.8] max-w-2xl">
             Roast my writing. I would be grateful for any constructive criticism, debate, or ideas you have about writing in general. Always want to{" "}
             <a href="mailto:tereza.tizkova@gmail.com" className="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary">
               connect
@@ -34,8 +34,8 @@ export default async function BlogPage() {
             with fellow writers.
           </p>
         </div>
-        <aside aria-label="Writing subscriptions" className="flex flex-wrap items-center gap-x-5 gap-y-3 [&>form]:w-full sm:[&>form]:w-auto">
-          <SubscribeForm variant="button" layout="vertical" />
+        <aside aria-label="Writing subscriptions" className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <SubscribeForm variant="button" layout="horizontal" />
           <a
             href="https://terezatizkova.substack.com/"
             target="_blank"
@@ -44,6 +44,7 @@ export default async function BlogPage() {
           >
             Substack archive
           </a>
+          <a href="/blog/drafts" className="font-mono text-xs text-secondary underline underline-offset-4 hover:text-foreground">Drafts</a>
         </aside>
       </header>
       <BlogList posts={posts} />
