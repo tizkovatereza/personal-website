@@ -44,6 +44,7 @@ export default async function BlogPage() {
           >
             Substack archive
           </a>
+          <a href="/blog/advent-2026" className="font-mono text-xs text-secondary underline underline-offset-4 hover:text-foreground">Advent of Writing 2026</a>
           <a href="/blog/drafts" className="font-mono text-xs text-secondary underline underline-offset-4 hover:text-foreground">Drafts</a>
         </aside>
       </header>
