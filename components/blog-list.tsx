@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { type BlogCategory } from "@/lib/blog-posts"
 import { type WritingPost } from "@/lib/writing-posts"
-import { WritingLikeCount } from "@/components/writing-like-count"
+import { WritingLikeCount, WritingCommentCount } from "@/components/writing-like-count"
 import { trackOutbound } from "@/lib/track-outbound"
 
 const filters: { label: string; value: BlogCategory | "all" }[] = [
@@ -66,6 +66,7 @@ export function BlogList({ posts }: { posts: WritingPost[] }) {
                 <span>{post.date}</span>
                 <span>{post.source}</span>
                 <WritingLikeCount source={post.source} slug={post.isInternal ? post.url.split("/").pop() : undefined} count={post.likes} />
+                <WritingCommentCount slug={post.isInternal ? post.url.split('/').pop() : undefined} count={post.comments} />
                 {post.label && <span className="text-primary">{post.label}</span>}
               </div>
             </LinkComponent>
