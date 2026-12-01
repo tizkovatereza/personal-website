@@ -24,18 +24,23 @@ const e2bAchievements = [
 
 const jobs = [
   {
-    role: 'AI software development',
+    role: 'First Growth Hire',
     company: 'Factory',
     location: 'San Francisco',
-    date: 'Present',
-    description: 'Working in AI-powered software development.',
+    date: 'Jun 2026 – Present',
+    description: '',
+    achievements: [
+      'Own growth metrics including daily sign-ups and activation rate.',
+      'Lead product launches, including Factory Router, and go-to-market campaigns.',
+      'Work on AEO, ecosystem growth, paid acquisition, and growth engineering.',
+    ],
   },
   {
-    role: 'Founding Member',
+    role: 'Founding Member & First Growth Hire',
     company: 'E2B',
     location: 'San Francisco',
-    date: 'From Jun 2023',
-    description: 'First hire at an AI infrastructure startup. Leading marketing and growth activities. Built content, developer relations, and community from zero.',
+    date: '2023 – 2026',
+    description: '',
     achievements: e2bAchievements,
   },
   {
@@ -131,7 +136,7 @@ export default function AboutPage() {
           
           {/* Intro paragraph */}
           <p className="font-light text-[15px] sm:text-[17px] text-secondary leading-[1.8] max-w-2xl">
-            Hi, I&apos;m Tereza. Thanks for stopping by here. I&apos;m currently at Factory and previously was a founding team member at{' '}
+            Hi, I&apos;m Tereza. Thanks for stopping by here. I&apos;m the first growth hire at Factory and previously was a founding team member at{' '}
             <a href="https://e2b.dev" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">E2B</a>, 
             where I led marketing and growth activities from day one. Originally from Prague, now based in San Francisco 
             as an O-1 visa holder. I studied mathematics at Charles University and somehow ended up 
@@ -168,9 +173,9 @@ export default function AboutPage() {
                     <span className="font-semibold">{job.role}</span>
                     <span className="text-secondary"> — {job.company}</span>
                   </h3>
-                  <p className="text-[13px] sm:text-[14px] font-light text-secondary leading-relaxed">{job.description}</p>
+                  {job.description && <p className="text-[13px] sm:text-[14px] font-light text-secondary leading-relaxed">{job.description}</p>}
                   {job.achievements && (
-                    <ul className="mt-4 space-y-2">
+                    <ul className="mt-2 space-y-2">
                       {job.achievements.map((achievement, i) => (
                         <li key={i} className="flex gap-3 text-[13px] sm:text-[14px] font-light text-secondary leading-relaxed">
                           <span className="text-primary mt-1.5">•</span>
@@ -183,6 +188,7 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+          <a href="https://terezatizkova.substack.com/p/work-with-me#resume" target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-1 text-sm text-primary hover:underline">View full résumé <ArrowUpRight className="h-3 w-3" /></a>
         </section>
 
         {/* Section divider */}
