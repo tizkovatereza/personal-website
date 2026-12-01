@@ -5,6 +5,7 @@ export interface WritingPost extends BlogPost {
   excerpt: string
   source: string
   likes?: number
+  comments?: number
 }
 
 const saved = snapshots as Record<string, { excerpt: string; likes?: number }>
@@ -14,6 +15,7 @@ export async function getWritingPosts(): Promise<WritingPost[]> {
     const snapshot = saved[post.url]
     const isSubstack = new URL(post.url, 'https://www.terezatizkova.com').hostname === 'terezatizkova.substack.com'
     let likes = snapshot?.likes
+    let comments: number | undefined
 
     if (isSubstack) {
       try {
@@ -25,6 +27,7 @@ export async function getWritingPosts(): Promise<WritingPost[]> {
         })
         if (response.ok) {
           const data = await response.json()
+          if (Number.isSafeInteger(data.comment_count) && data.comment_count >= 0) comments = data.comment_count
           const count = data.reactions?.['❤']
           if (Number.isSafeInteger(count) && count >= 0) likes = count
         }
@@ -38,6 +41,7 @@ export async function getWritingPosts(): Promise<WritingPost[]> {
       excerpt: post.subtitle.trim() || snapshot?.excerpt.trim() || "",
       source: post.isInternal ? 'Blog' : isSubstack ? 'Substack' : post.publication ?? post.guestPost ?? 'Guest post',
       likes,
+      comments,
     }
   }))
 }
