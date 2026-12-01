@@ -36,7 +36,8 @@ export async function GET(request: Request) {
       LIMIT 200
     `
 
-    return NextResponse.json({ comments }, { status: 200 })
+    const totals = await sql`SELECT COUNT(*)::int AS count FROM post_comments WHERE slug = ${slug}`
+    return NextResponse.json({ comments, count: totals[0].count }, { status: 200 })
   } catch (error) {
     console.error('Comments GET error:', error)
     return NextResponse.json({ error: 'Something went wrong.' }, { status: 500 })
