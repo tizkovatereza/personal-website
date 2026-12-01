@@ -7,20 +7,20 @@ import { type WritingPost } from "@/lib/writing-posts"
 import { WritingLikeCount, WritingCommentCount } from "@/components/writing-like-count"
 import { trackOutbound } from "@/lib/track-outbound"
 
-const filters: { label: string; value: BlogCategory | "all" }[] = [
+const filters: { label: string; value: BlogCategory | "all" | "advent" }[] = [
   { label: "All", value: "all" },
   { label: "Growth", value: "growth" },
   { label: "Technology", value: "ai" },
   { label: "Math", value: "math" },
   { label: "Life", value: "life" },
-  { label: "Other", value: "other" },
+  { label: "Advent of Writing", value: "advent" },
 ]
 
 export function BlogList({ posts }: { posts: WritingPost[] }) {
-  const [active, setActive] = useState<BlogCategory | "all">("all")
+  const [active, setActive] = useState<BlogCategory | "all" | "advent">("all")
   const visiblePosts = posts
     .filter((post) => !post.draft && !post.unlisted)
-    .filter((post) => active === "all" || post.category === active)
+    .filter((post) => active === "all" || (active === "advent" ? post.label?.startsWith("Advent of Writing") : active === "life" ? post.category === "life" || post.category === "other" : post.category === active))
 
   return (
     <div>
