@@ -319,3 +319,21 @@ html {
     margin: 0;
   }
 }
+
+/* Keep article captions attached to their images, not the next paragraph. */
+article figure img, .prose figure img {
+  margin-block: 0 !important;
+}
+article figure figcaption, .prose figure figcaption {
+  margin-top: 6px !important;
+  margin-bottom: 0 !important;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+.prose p:has(> img):has(+ p > em:only-child) {
+  margin-bottom: 6px;
+}
+.prose p:has(> img) + p:has(> em:only-child) {
+  margin-top: 0;
+}
