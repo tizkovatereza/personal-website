@@ -20,6 +20,7 @@ export function BlogList({ posts }: { posts: WritingPost[] }) {
   const [active, setActive] = useState<BlogCategory | "all" | "advent">("all")
   const visiblePosts = posts
     .filter((post) => !post.draft && !post.unlisted)
+    .filter((post) => active === "advent" || !post.label?.startsWith("Advent of Writing") || post.featureAdvent === true)
     .filter((post) => active === "all" || (active === "advent" ? post.label?.startsWith("Advent of Writing") : active === "life" ? post.category === "life" || post.category === "other" : post.category === active))
 
   return (
