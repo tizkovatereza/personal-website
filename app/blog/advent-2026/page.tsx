@@ -7,7 +7,7 @@ export default function AdventPage() {
     <p className="mb-10"><a href="https://www.topicsapp.net/advent-of-writing" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">Advent of Writing — daily topics and prompts ↗</a></p>
     <div className="divide-y divide-border border-y border-border">
       <Link href="/blog/why-ai-wont-solve-writing" className="block py-4 hover:text-primary"><span className="font-mono text-xs text-secondary">December 1</span><h2 className="mt-1 text-xl">Why AI Won&apos;t Solve Writing</h2></Link>
-      <Link href="/blog/writing-with-charly-poly" className="block py-4 hover:text-primary"><span className="font-mono text-xs text-secondary">December 2</span><h2 className="mt-1 text-xl">Writing with Charly Poly</h2></Link>
+      <Link href="/blog/writing-with-charly-poly" className="block py-4 hover:text-primary"><span className="font-mono text-xs text-secondary">December 2</span><h2 className="mt-1 text-xl">Little writing about bigger writing</h2></Link>
       {Array.from({length:22},(_,i)=><div key={i} className="py-4 text-secondary">December {i+3}</div>)}
     </div>
   </main>
