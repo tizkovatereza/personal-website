@@ -18,7 +18,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
-  { title: "Writing with Charly Poly", date: "Dec 2, 2026", subtitle: "Advent of Writing — Day 2", image: "", url: "/blog/writing-with-charly-poly", isInternal: true, category: "growth", label: "Advent of Writing · Day 2" },
+  { title: "Little writing about bigger writing", date: "Dec 2, 2026", subtitle: "Advent of Writing — Day 2", image: "", url: "/blog/writing-with-charly-poly", isInternal: true, category: "growth", label: "Advent of Writing · Day 2" },
   {
     title: "Why AI Won't Solve Writing",
     date: "Dec 1, 2026",
