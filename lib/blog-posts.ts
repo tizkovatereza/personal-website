@@ -11,6 +11,7 @@ export interface BlogPost {
   label?: string
   guestPost?: string
   publication?: string
+  featureAdvent?: boolean
   draft?: boolean
   unlisted?: boolean
   category?: BlogCategory
@@ -26,6 +27,7 @@ export const blogPosts: BlogPost[] = [
     isInternal: true,
     isNew: true,
     category: "ai",
+    featureAdvent: true,
     label: "Advent of Writing · Day 1"
   },
   {
