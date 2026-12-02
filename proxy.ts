@@ -16,5 +16,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/blog/drafts/:path*', '/blog/riemann-hypothesis/:path*', '/blog/riemann-hypothesis-part-2/:path*', '/writing/riemann-hypothesis/:path*', '/writing/riemann-hypothesis-part-2/:path*']
+  matcher: ['/writing/agentic-seo-math/:path*', '/blog/agentic-seo-math/:path*','/blog/drafts/:path*', '/blog/riemann-hypothesis/:path*', '/blog/riemann-hypothesis-part-2/:path*', '/writing/riemann-hypothesis/:path*', '/writing/riemann-hypothesis-part-2/:path*']
 }
