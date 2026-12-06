@@ -9,7 +9,7 @@ export default function AdventPage() {
       <Link href="/blog/why-ai-wont-solve-writing" className="block py-4 hover:text-primary"><span className="font-mono text-xs text-secondary">December 1</span><h2 className="mt-1 text-xl">Why AI Won&apos;t Solve Writing</h2></Link>
       <Link href="/blog/writing-with-charly-poly" className="block py-4 hover:text-primary"><span className="font-mono text-xs text-secondary">December 2</span><h2 className="mt-1 text-xl">Little writing about bigger writing</h2></Link>
       <Link href="/blog/writing-an-encyclopedia" className="block py-4 hover:text-primary"><span className="font-mono text-xs text-secondary">December 3</span><h2 className="mt-1 text-xl">Writing an encyclopedia</h2></Link>
-      {Array.from({length:21},(_,i)=><div key={i} className="py-4 text-secondary">December {i+4}</div>)}
+      {Array.from({length:21},(_,i)=>i===2 ? <Link key={i} href="/blog/brainstorming-about-gifts" className="block py-4 hover:text-primary"><span className="font-mono text-xs text-secondary">December 6</span><h2 className="mt-1 text-xl">Brainstorming about gifts below $25</h2></Link> : <div key={i} className="py-4 text-secondary">December {i+4}</div>)}
     </div>
   </main>
 }
