@@ -131,11 +131,7 @@ export default function SoftwareAbundanceArticle() {
           </p>
 
           <p className="mb-6">
-            I see how software is turning more from what I experience with math to what I experience with marketing. It is now possible to vibecode your own SaaS instead of paying someone $50/month for theirs. And once anyone can build software, software becomes something everyone feels qualified to judge.
-          </p>
-
-          <p className="mb-6">
-            This is where two variables interact: how hard it is to enter a field, and how easily outsiders can evaluate the work. When both shift — barrier drops, visibility rises — respect collapses.
+            I see how software is turning more from what I experience with math to what I experience with marketing. It is now possible to vibecode your own SaaS instead of paying someone $50/month for theirs. Once anyone can (somehow!) build software, software lines up among fields anyone feels qualified to judge.
           </p>
 
           <p className="mb-6">
