@@ -19,6 +19,7 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   { title: "Brainstorming about gifts below $25", date: "Dec 6, 2026", subtitle: "Advent of Writing — Day 6", image: "", url: "/blog/brainstorming-about-gifts", isInternal: true, category: "life", label: "Advent of Writing · Day 6" },
+  { title: "Dec 5", date: "Dec 5, 2026", subtitle: "Advent of Writing — Day 5", image: "", url: "/blog/dec-5", isInternal: true, category: "growth", label: "Advent of Writing · Day 5" },
   { title: "Writing an encyclopedia", date: "Dec 3, 2026", subtitle: "Advent of Writing — Day 3", image: "", url: "/blog/writing-an-encyclopedia", isInternal: true, category: "growth", label: "Advent of Writing · Day 3" },
   { title: "Little writing about bigger writing", date: "Dec 2, 2026", subtitle: "Advent of Writing — Day 2", image: "", url: "/blog/writing-with-charly-poly", isInternal: true, category: "growth", label: "Advent of Writing · Day 2" },
   {
